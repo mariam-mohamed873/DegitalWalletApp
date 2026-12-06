@@ -1,3 +1,6 @@
 <Solution>
-  <Project Path="DegitalWalletApp.csproj" />
+  <Project Path="../DegitalWallet.Application/DegitalWallet.Application.csproj" />
+  <Project Path="../DegitalWallet.Domain/DegitalWallet.Domain.csproj" />
+  <Project Path="../DegitalWallet.Persistance/DegitalWallet.Persistance.csproj" />
+  <Project Path="DegitalWalletApp.API.csproj" />
 </Solution>
