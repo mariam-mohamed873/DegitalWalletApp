@@ -4,6 +4,8 @@ using DegitalWallet.Application.Interfaces.IRepositories;
 using DegitalWallet.Application.Services;
 using DegitalWallet.Application.Services.BackgrounJobs;
 using DegitalWallet.Application.UseCases.RecieveMoney;
+using DegitalWallet.Application.UseCases.SendMoney;
+using DegitalWallet.Application.Validators;
 using DegitalWallet.Persistance.DBContext;
 using DegitalWallet.Persistance.QueryRepository;
 using DegitalWallet.Persistance.Repositories;
@@ -26,6 +28,8 @@ builder.Services.AddDbContext<DegitalWalletContext>(options => options.UseSqlSer
 //repositories
 builder.Services.AddScoped<ITransactionRepository, TransactionRepository>();
 builder.Services.AddScoped<IUserTransactionRepository, UserTransactionRepository>();
+builder.Services.AddScoped<IUserBankAccountRepository, UserBankAccountRepository>();
+
 builder.Services.AddScoped<IUserBankAccountQueryRepository, UserBankAccountQueryRepository>();
 builder.Services.AddScoped<ITransactionQueryRepository, TransactionQueryRepository>();
 
@@ -35,11 +39,13 @@ builder.Services.AddScoped<IRecurringJobService, RecurringJobService>();
 
 //commands
 builder.Services.AddScoped<IAddTranasactionsCommand, AddTranasactionsCommand>();
+builder.Services.AddScoped<ICreateTransferTransactionCommand, CreateTransferTransactionCommand>();
 
-
-
+//validators
+builder.Services.AddScoped<CreateTransferTransactionModelValidator>();
 
 builder.Services.AddSwaggerGen();
+
 builder.Services.Configure<RecurringJobSettings>(builder.Configuration.GetSection("CronSettings"));
 builder.Services.AddHangfire(configuration =>
 {
